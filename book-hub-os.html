@@ -1,250 +1,902 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Book Hub OS | Notion Reading Tracker</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Book Hub OS | Vow to Bloom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YXM5NZ6LJP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YXM5NZ6LJP');
+</script>
 
 <style>
-    body {
-        margin: 0;
-        background: #FDF3E7;
-        color: #1f1f1f;
-        font-family: 'Jost', sans-serif;
-        line-height: 1.7;
+:root {
+    --cream: #FDF3E7;
+    --pink: #CD8899;
+    --pink-light: #F5E1E3;
+    --gold: #DCC18A;
+    --dark: #332B2A;
+    --muted: #827675;
+    --white: #FFFCF8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+.logo {
+    width: 105px;
+    margin: 25px auto 12px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 76px);
+    margin: 0 0 18px;
+}
+
+h2 {
+    font-size: clamp(36px, 5vw, 48px);
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 29px;
+    margin: 0 0 10px;
+}
+
+p {
+    margin-top: 0;
+}
+
+.eyebrow {
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.accent {
+    color: var(--pink);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: .5px;
+    transition: .25s;
+}
+
+.btn:hover {
+    background: #B97486;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.center {
+    text-align: center;
+}
+
+/* HERO */
+
+.hero {
+    padding: 65px 0 85px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-copy {
+    padding: 15px 0;
+}
+
+.hero-copy h1 em {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.hero-copy p {
+    color: var(--muted);
+    max-width: 450px;
+    font-size: 16px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    height: 510px;
+    border-radius: 180px 180px 18px 18px;
+}
+
+.hero-image::after {
+    content: "A little more reading. A little less scrolling.";
+    position: absolute;
+    bottom: 22px;
+    left: -28px;
+    background: var(--white);
+    color: var(--dark);
+    padding: 17px 22px;
+    border-radius: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    box-shadow: 0 8px 25px #00000012;
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--white);
+    padding: 85px 20px;
+}
+
+.intro-inner {
+    max-width: 730px;
+    margin: auto;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.intro h2 {
+    margin-bottom: 25px;
+}
+
+/* TRANSFORMATION */
+
+.transformation {
+    padding: 95px 0;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.transform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.transform-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.transform-card img {
+    height: 225px;
+}
+
+.transform-content {
+    padding: 24px;
+}
+
+.transform-content h3 {
+    font-size: 27px;
+}
+
+.transform-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* PRODUCT SHOWCASE */
+
+.product {
+    background: var(--pink-light);
+    padding: 90px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.product-image img {
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #76505A18;
+}
+
+.product-copy p {
+    color: var(--muted);
+}
+
+/* FEATURES */
+
+.features {
+    padding: 95px 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--white);
+    border: 1px solid #EADDD3;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.feature-icon {
+    color: var(--pink);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    font-size: 28px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* DEMOS */
+
+.demos {
+    background: var(--white);
+    padding: 90px 0;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.demo-card h3 {
+    margin-bottom: 15px;
+}
+
+.demo-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+video {
+    display: block;
+    width: 100%;
+    border-radius: 13px;
+    background: #EADDD3;
+    margin-bottom: 15px;
+}
+
+/* DIFFERENTIATOR */
+
+.difference {
+    padding: 95px 20px;
+}
+
+.difference-inner {
+    max-width: 700px;
+    margin: auto;
+}
+
+.difference-list {
+    display: inline-block;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.difference-list p {
+    margin: 12px 0;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+    background: var(--pink-light);
+    padding: 90px 20px;
+}
+
+.final-cta-inner {
+    max-width: 650px;
+    margin: auto;
+}
+
+.final-cta h2 {
+    font-size: clamp(40px, 6vw, 55px);
+}
+
+.final-cta p {
+    color: var(--muted);
+}
+
+/* FAQ */
+
+.faq {
+    padding: 90px 0;
+}
+
+.faq-inner {
+    max-width: 720px;
+    margin: auto;
+}
+
+details {
+    border-bottom: 1px solid #E5D7CC;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+details p {
+    color: var(--muted);
+    padding-top: 12px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid #EADDD3;
+}
+
+.divider {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 40px 0 65px;
+    }
+
+    .hero-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-copy {
+        text-align: center;
+    }
+
+    .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        max-width: 470px;
+        margin: auto;
+    }
+
+    .hero-image img {
+        height: 390px;
+    }
+
+    .hero-image::after {
+        left: 5px;
+        bottom: 15px;
+        font-size: 16px;
+    }
+
+    .transform-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transform-card img {
+        height: 240px;
+    }
+
+    .feature-grid,
+    .demo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-copy {
+        text-align: center;
     }
 
     .container {
-        max-width: 900px;
-        margin: auto;
-        padding: 80px 22px;
+        padding: 0 20px;
     }
-
-    h1 {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 56px;
-        text-align: center;
-        margin: 10px 0 5px;
-        letter-spacing: 0.5px;
-    }
-
-    h2 {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 34px;
-        margin-top: 60px;
-        text-align: center;
-    }
-
-    .subheading {
-        text-align: center;
-        font-size: 16px;
-        opacity: 0.7;
-        margin-bottom: 40px;
-    }
-
-    .hero {
-        text-align: center;
-        margin: 60px 0;
-    }
-
-    .hero p {
-        font-size: 20px;
-        max-width: 700px;
-        margin: 0 auto 18px;
-    }
-
-    .accent {
-        color: #CD8899;
-        font-weight: 500;
-    }
-
-    .cta {
-        text-align: center;
-        margin: 40px 0 70px;
-    }
-
-    .btn {
-        background: #CD8899;
-        color: white;
-        padding: 14px 28px;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: 0.2s ease;
-    }
-
-    .btn:hover {
-        opacity: 0.85;
-    }
-
-    img {
-        width: 100%;
-        border-radius: 16px;
-        margin-top: 18px;
-    }
-
-    .section {
-        margin: 80px 0;
-    }
-
-    .block {
-        margin-bottom: 26px;
-    }
-
-    .divider {
-        height: 1px;
-        background: rgba(0,0,0,0.08);
-        margin: 60px 0;
-    }
-
-    .center {
-        text-align: center;
-    }
-
-    .soft {
-        opacity: 0.85;
-    }
-
+}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YXM5NZ6LJP');
-</script>
 </head>
 
 <body>
 
-<div class="container">
-
-    <!-- LOGO -->
-    <div class="center">
-        <img src="https://vowtobloom.github.io/vtb-pages/VTBTransparentLogo.PNG" style="max-width:140px;" />
-    </div>
-
-    <h1>Book Hub OS</h1>
-    <p class="subheading">Notion Reading Tracker • TBR Organizer • Reading Habit System</p>
-
-    <div class="cta">
-        <a class="btn" href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">Get Book Hub</a>
-    </div>
-
-    <!-- HERO -->
-    <div class="hero">
-        <p><span class="accent">Stop saying you’ll read more.</span> Start becoming someone who reads every day.</p>
-
-        <p class="soft">If you’ve been buying books, saving recommendations, and telling yourself you’ll start reading… only to end up doomscrolling instead, you’re not alone.</p>
-
-        <p>The problem isn’t discipline.</p>
-        <p><span class="accent">It’s the system.</span></p>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- VISUALS -->
-    <div class="section">
-        <h2>See the System 🌸</h2>
-
-        <img src="https://vowtobloom.github.io/vtb-pages/BookkeeperImage.png" />
-
-<video
-  controls
-  playsinline
-  preload="metadata"
-  style="width:100%; border-radius:16px; margin-top:18px;">
-  <source src="https://vowtobloom.github.io/vtb-pages/BookHubDemo.mp4" type="video/mp4">
-</video>
-
-<video
-  controls
-  playsinline
-  preload="metadata"
-  style="width:100%; border-radius:16px; margin-top:18px;">
-  <source src="https://vowtobloom.github.io/vtb-pages/ReadingManagerDemo.mov" type="video/quicktime">
-</video>
+<div class="container center">
+    <img class="logo"
+    src="https://vowtobloom.github.io/vtb-pages/VTBTransparentLogo.PNG"
+    alt="Vow to Bloom">
 </div>
 
-    <div class="divider"></div>
+<!-- HERO -->
 
-    <!-- WHAT'S INCLUDED -->
-    <div class="section">
+<section class="hero">
+<div class="container hero-grid">
 
-        <h2>What’s Included</h2>
+    <div class="hero-copy">
 
-        <div class="block">
-            <strong>📚 TBR Organizer</strong>
-            <p>Keep every book you want to read in one calm, organized space.</p>
-        </div>
+        <div class="eyebrow">Your reading era begins here ✧</div>
 
-        <div class="block">
-            <strong>📖 Reading Tracker</strong>
-            <p>Track progress, bookmarks, and build consistency over time.</p>
-        </div>
+        <h1>
+            Become the girl who
+            <em>always makes time to read.</em>
+        </h1>
 
-        <div class="block">
-            <strong>🏛️ Digital Library</strong>
-            <p>Your entire reading history in one searchable place.</p>
-        </div>
-
-        <div class="block">
-            <strong>🎲 Random Book Generator</strong>
-            <p>Removes decision fatigue by choosing your next read.</p>
-        </div>
-
-        <div class="block">
-            <strong>⚡ Apple Shortcuts</strong>
-            <p>Add books, log sessions, and update progress instantly.</p>
-        </div>
-
-        <div class="block">
-            <strong>📵 Reading Lockout</strong>
-            <p>Limits distractions until you complete 15 minutes of reading.</p>
-        </div>
-
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- WHY -->
-    <div class="section center">
-
-        <h2>Why This Works</h2>
-
-        <p>Most reading trackers organize books.</p>
-
-        <p><strong>Book Hub builds the habit.</strong></p>
-
-        <p class="soft">No more deciding what to read. No more forgetting where you left off. No more doomscrolling.</p>
-
-        <p class="accent">Just a system that makes reading the easier choice.</p>
-
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- ROUTINE -->
-    <div class="section center">
-
-        <h2>Your New Reading Routine</h2>
-
-        <p class="soft">
-            Your TBR is organized. Your library is searchable. Your progress is visible. Your distractions are reduced.
+        <p>
+            Your books, reading goals, progress, and routines.
+            One beautiful system designed to make reading
+            a natural part of your everyday life.
         </p>
 
-        <p>Reading becomes part of who you are.</p>
+        <a class="btn"
+        href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
+            Discover Book Hub
+        </a>
+
+        <p style="font-size:12px; margin-top:20px;">
+            A more intentional way to spend your time.
+        </p>
 
     </div>
 
-    <div class="cta">
-        <a class="btn" href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">Get Book Hub</a>
+    <div class="hero-image">
+        <img
+        src="https://vowtobloom.github.io/vtb-pages/BookHubHero.jpg"
+        alt="Beautiful collection of books">
     </div>
 
 </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro center">
+<div class="intro-inner">
+
+    <div class="eyebrow">A little change in routine</div>
+
+    <h2>
+        You don't need another book.
+        <span class="accent">You need a system.</span>
+    </h2>
+
+    <p>
+        You've bought the books. Saved the recommendations.
+        Created the never-ending TBR list.
+    </p>
+
+    <p>
+        But somehow, scrolling always seems easier than
+        picking up the book you've been meaning to read.
+    </p>
+
+    <p>
+        Book Hub helps you organize your reading life,
+        stay consistent, and make more intentional choices
+        with your free time.
+    </p>
+
+</div>
+</section>
+
+<!-- TRANSFORMATION -->
+
+<section class="transformation">
+<div class="container">
+
+    <div class="section-heading center">
+        <div class="eyebrow">More than a reading tracker</div>
+
+        <h2>Your new reading routine.</h2>
+
+        <p>
+            Everything you need to make reading feel
+            less like another goal and more like a lifestyle.
+        </p>
+    </div>
+
+    <div class="transform-grid">
+
+        <div class="transform-card">
+            <img
+            src="https://vowtobloom.github.io/vtb-pages/BookHub1.png"
+            alt="Organized books">
+
+            <div class="transform-content">
+                <h3>Everything organized.</h3>
+                <p>
+                    Keep your TBR, library, and favorite
+                    recommendations in one place.
+                </p>
+            </div>
+        </div>
+
+        <div class="transform-card">
+            <img
+            src="https://vowtobloom.github.io/vtb-pages/BookHub2.png"
+            alt="Reading a book">
+
+            <div class="transform-content">
+                <h3>Progress you can see.</h3>
+                <p>
+                    Track your reading sessions, bookmarks,
+                    and progress as you go.
+                </p>
+            </div>
+        </div>
+
+        <div class="transform-card">
+            <img
+            src="https://vowtobloom.github.io/vtb-pages/BookHub3.png"
+            alt="Beautiful library">
+
+            <div class="transform-content">
+                <h3>Less decision fatigue.</h3>
+                <p>
+                    Let your system help you choose what
+                    to read next and stay focused.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+
+<section class="product">
+<div class="container product-grid">
+
+    <div class="product-image">
+        <img
+        src="https://vowtobloom.github.io/vtb-pages/BookkeeperImage.png"
+        alt="Book Hub dashboard preview">
+    </div>
+
+    <div class="product-copy">
+
+        <div class="eyebrow">Meet your new reading companion</div>
+
+        <h2>
+            Your entire reading life.
+            <span class="accent">One beautiful space.</span>
+        </h2>
+
+        <p>
+            Book Hub is a Notion-based reading system
+            that brings your books, goals, progress,
+            and reading habits together.
+        </p>
+
+        <p>
+            No more scattered lists. No more wondering
+            what to read next. Just a more organized
+            approach to becoming a consistent reader.
+        </p>
+
+        <a class="btn"
+        href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
+            Get Book Hub
+        </a>
+
+    </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+<div class="container">
+
+    <div class="section-heading center">
+        <div class="eyebrow">Everything in one place</div>
+        <h2>What's included?</h2>
+        <p>
+            Thoughtfully designed features to support
+            your reading journey.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">♡</div>
+            <h3>TBR Organizer</h3>
+            <p>
+                Keep every book you want to read
+                in one calm, organized space.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✧</div>
+            <h3>Reading Tracker</h3>
+            <p>
+                Track progress, bookmarks, and build
+                consistency over time.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">❀</div>
+            <h3>Digital Library</h3>
+            <p>
+                Your entire reading history in one
+                searchable place.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Random Book Generator</h3>
+            <p>
+                Remove decision fatigue by letting
+                your collection choose your next read.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Apple Shortcuts</h3>
+            <p>
+                Add books, log sessions, and update
+                progress with convenient automations.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">♡</div>
+            <h3>Reading Lockout</h3>
+            <p>
+                Reduce distractions until you complete
+                15 minutes of reading.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- DEMONSTRATIONS -->
+
+<section class="demos">
+<div class="container">
+
+    <div class="section-heading center">
+        <div class="eyebrow">Take a closer look</div>
+        <h2>See Book Hub in action.</h2>
+        <p>
+            Explore how your reading system works
+            before making it part of your routine.
+        </p>
+    </div>
+
+    <div class="demo-grid">
+
+        <div class="demo-card">
+            <h3>Book Hub Dashboard</h3>
+            <video controls playsinline preload="metadata">
+                <source
+                src="https://vowtobloom.github.io/vtb-pages/BookHubDemo.mp4"
+                type="video/mp4">
+                Your browser does not support this video.
+            </video>
+            <p>
+                Explore your reading dashboard and
+                discover how everything comes together.
+            </p>
+        </div>
+
+        <div class="demo-card">
+            <h3>Reading Manager</h3>
+            <video controls playsinline preload="metadata">
+                <source
+                src="https://vowtobloom.github.io/vtb-pages/ReadingManagerDemo.mov"
+                type="video/quicktime">
+                Your browser does not support this video.
+            </video>
+            <p>
+                See how you can manage your reading
+                and keep track of your progress.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- DIFFERENTIATOR -->
+
+<section class="difference center">
+<div class="difference-inner">
+
+    <div class="eyebrow">Why Book Hub?</div>
+
+    <h2>
+        Not just a place to store books.
+        <span class="accent">A system to build a habit.</span>
+    </h2>
+
+    <div class="divider"></div>
+
+    <div class="difference-list">
+        <p>♡ Organize your entire reading collection.</p>
+        <p>♡ Know exactly what to read next.</p>
+        <p>♡ Make your reading progress visible.</p>
+        <p>♡ Reduce distractions and reclaim your time.</p>
+        <p>♡ Create a routine you can actually maintain.</p>
+    </div>
+
+</div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="final-cta center">
+<div class="final-cta-inner">
+
+    <div class="eyebrow">Your next chapter starts here</div>
+
+    <h2>
+        Make room for the
+        <span class="accent">things you love.</span>
+    </h2>
+
+    <p>
+        Your books are waiting. Your next reading chapter
+        is ready to begin.
+    </p>
+
+    <a class="btn"
+    href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
+        Get Book Hub
+    </a>
+
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+<div class="container faq-inner">
+
+    <div class="section-heading center">
+        <div class="eyebrow">A few things to know</div>
+        <h2>Frequently asked questions.</h2>
+    </div>
+
+    <details>
+        <summary>What is Book Hub?</summary>
+        <p>
+            Book Hub is a Notion-based reading organization
+            system that helps you manage your TBR, library,
+            reading progress, and habits.
+        </p>
+    </details>
+
+    <details>
+        <summary>Do I need a Notion account?</summary>
+        <p>
+            Yes. Book Hub is designed to work inside Notion.
+            You will need a Notion account to use it.
+        </p>
+    </details>
+
+    <details>
+        <summary>Does it include Apple Shortcuts?</summary>
+        <p>
+            Yes. Book Hub includes Apple Shortcuts for
+            convenient reading-related actions.
+            Some automation features require an Apple device.
+        </p>
+    </details>
+
+    <details>
+        <summary>How do I receive my purchase?</summary>
+        <p>
+            Your purchase is delivered digitally.
+            Follow the provided setup instructions
+            to access your Book Hub system.
+        </p>
+    </details>
+
+</div>
+</section>
+
+<footer>
+    <p>Vow to Bloom ✧</p>
+    <p>Make space for the life you're growing into.</p>
+</footer>
 
 </body>
 </html>
