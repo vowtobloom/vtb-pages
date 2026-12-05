@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,6 +63,28 @@ a {
 .logo {
     width: 105px;
     margin: 25px auto 12px;
+}
+
+.recommendation-return {
+    display: none;
+    text-align: center;
+    margin: 0 auto 15px;
+    font-size: 13px;
+    color: var(--pink);
+    text-decoration: none;
+    letter-spacing: .3px;
+}
+
+.recommendation-return:hover {
+    text-decoration: underline;
+}
+
+body.recommendation-mode .purchase-cta {
+    display: none !important;
+}
+
+body.recommendation-mode .recommendation-return {
+    display: block;
 }
 
 h1, h2, h3 {
@@ -509,6 +530,14 @@ footer {
     <img class="logo"
     src="https://vowtobloom.github.io/vtb-pages/VTBTransparentLogo.PNG"
     alt="Vow to Bloom">
+
+    <a
+        id="recommendationBackLink"
+        class="recommendation-return"
+        href="#"
+    >
+        ← Back to Your Recommendations
+    </a>
 </div>
 
 <!-- HERO -->
@@ -531,7 +560,7 @@ footer {
             a natural part of your everyday life.
         </p>
 
-        <a class="btn"
+        <a class="btn purchase-cta"
         href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
             Discover Book Hub
         </a>
@@ -678,7 +707,7 @@ footer {
             approach to becoming a consistent reader.
         </p>
 
-        <a class="btn"
+        <a class="btn purchase-cta"
         href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
             Get Book Hub
         </a>
@@ -851,7 +880,7 @@ footer {
         is ready to begin.
     </p>
 
-    <a class="btn"
+    <a class="btn purchase-cta"
     href="https://buy.stripe.com/8x2fZ90KLac35AC02r6c003">
         Get Book Hub
     </a>
@@ -911,6 +940,28 @@ footer {
     <p>Vow to Bloom ✧</p>
     <p>Make space for the life you're growing into.</p>
 </footer>
+
+<script>
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const fromRecommendation = params.get('from') === 'recommendation';
+    const returnParam = params.get('return');
+
+    if (!fromRecommendation || !returnParam) return;
+
+    try {
+        const returnURL = new URL(returnParam, window.location.href);
+
+        if (returnURL.origin !== window.location.origin) return;
+
+        document.body.classList.add('recommendation-mode');
+        document.getElementById('recommendationBackLink').href = returnURL.href;
+
+    } catch (error) {
+        console.error('Unable to set recommendation return link:', error);
+    }
+})();
+</script>
 
 </body>
 </html>
