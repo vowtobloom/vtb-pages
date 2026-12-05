@@ -944,7 +944,7 @@ footer {
 <script>
 (function () {
     const params = new URLSearchParams(window.location.search);
-    const fromRecommendation = params.get('from') === 'recommendation';
+    const fromRecommendation = params.get('from') === 'start';
     const returnParam = params.get('return');
 
     if (!fromRecommendation || !returnParam) return;
