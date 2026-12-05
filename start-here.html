@@ -746,9 +746,10 @@ function showRecommendations(){
     block.className = 'rec-block';
 
     block.innerHTML = `
-      <div class="rec-eyebrow">${p.eyebrow}</div>
-      <div class="rec-headline">${p.headline}</div>
-      <div class="rec-rule"></div>
+<div class="rec-eyebrow">${p.eyebrow}</div>
+<div class="rec-headline">${p.headline}</div>
+<p class="rec-explanation">${p.explanation}</p>
+<div class="rec-rule"></div>
 
       <div class="highlight-grid">
         ${p.highlights.map(h => `
