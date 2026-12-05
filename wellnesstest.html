@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Wellness Hub OS | Vow to Bloom</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -95,6 +96,7 @@ p {
     letter-spacing: 3px;
     font-size: 11px;
     font-weight: 500;
+    margin-bottom: 14px;
 }
 
 .accent {
@@ -130,6 +132,11 @@ p {
     border-radius: 50px;
     text-decoration: none;
     font-size: 14px;
+    transition: .25s;
+}
+
+.btn-outline:hover {
+    background: var(--pink-light);
 }
 
 .center {
@@ -138,13 +145,8 @@ p {
 
 /* LOGO */
 
-.logo-wrap {
-    text-align: center;
-}
-
 .logo {
-    width: 105px;
-    margin: 25px auto 12px;
+    display: block;
 }
 
 /* RECOMMENDATION RETURN */
@@ -152,18 +154,17 @@ p {
 .recommendation-return {
     display: none;
     text-align: center;
-    padding: 18px 0 0;
+    padding: 12px 0 0;
 }
 
 .recommendation-return a {
     display: inline-block;
+    border: 1px solid var(--pink);
     color: var(--pink);
+    padding: 10px 23px;
+    border-radius: 50px;
     text-decoration: none;
     font-size: 13px;
-    letter-spacing: .4px;
-    border: 1px solid var(--pink);
-    border-radius: 50px;
-    padding: 10px 22px;
     transition: .25s;
 }
 
@@ -175,169 +176,246 @@ p {
 
 .hero {
     padding: 65px 0 85px;
-    text-align: center;
 }
 
-.hero h1 {
-    margin-bottom: 18px;
-}
-
-.hero .subtitle {
-    color: var(--muted);
-    max-width: 560px;
-    margin: 18px auto 28px;
-    font-size: 16px;
-}
-
-.hero-media {
+.hero-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 30px;
-    max-width: 900px;
-    margin: 45px auto 0;
+    gap: 55px;
 }
 
-.hero-media .media-box {
+.hero-copy {
+    padding: 15px 0;
+}
+
+.hero-copy h1 em {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.hero-copy p {
+    color: var(--muted);
+    max-width: 450px;
+    font-size: 16px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    height: 510px;
+    border-radius: 180px 180px 18px 18px;
+    object-fit: cover;
+}
+
+.hero-image::after {
+    content: "Your wellness, all in one place.";
+    position: absolute;
+    bottom: 22px;
+    left: -28px;
     background: var(--white);
-    border-radius: 16px;
-    overflow: hidden;
+    color: var(--dark);
+    padding: 17px 22px;
+    border-radius: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    box-shadow: 0 8px 25px #00000012;
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--white);
+    padding: 85px 20px;
+}
+
+.intro-inner {
+    max-width: 730px;
+    margin: auto;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.intro h2 {
+    margin-bottom: 25px;
+}
+
+/* TRANSFORMATION */
+
+.transformation {
+    padding: 95px 0;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.transform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.transform-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 30px;
     border: 1px solid #EADDD3;
-    box-shadow: 0 12px 30px #0000000D;
+    box-shadow: 0 8px 25px #00000008;
 }
 
-.hero-media img {
+.transform-card:last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 11px);
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    justify-self: center;
 }
 
-.hero-media video {
-    width: 100%;
-    display: block;
-    max-height: 560px;
-    object-fit: cover;
+.transform-number {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    line-height: 1;
+    margin-bottom: 18px;
 }
 
-/* SECTION DIVIDER */
+.transform-card h3 {
+    font-size: 28px;
+}
 
-.divider {
-    display: flex;
+.transform-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* PRODUCT SHOWCASE */
+
+.product {
+    background: var(--pink-light);
+    padding: 90px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
     align-items: center;
-    gap: 16px;
-    max-width: 640px;
-    margin: 75px auto 55px;
+    gap: 50px;
 }
 
-.divider .line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(220,193,138,.8), transparent);
+.product-copy p {
+    color: var(--muted);
+    font-size: 16px;
 }
 
-.divider .diamond {
-    width: 9px;
-    height: 9px;
-    background: var(--gold);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-}
-
-/* OVERVIEW VIDEO */
-
-.overview-video {
-    width: 100%;
-    max-width: 800px;
-    margin: 30px auto 0;
+.product-video video {
     display: block;
+    width: 100%;
     border-radius: 15px;
     background: var(--white);
-    border: 1px solid #EADDD3;
-    box-shadow: 0 12px 30px #0000000D;
+    box-shadow: 0 15px 40px #76505A18;
 }
 
 /* FEATURES */
 
+.features {
+    padding: 95px 0;
+}
+
 .feature {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 44px;
     align-items: center;
-    margin: 38px 0;
-    background: var(--white);
-    border: 1px solid #EADDD3;
-    border-radius: 14px;
-    padding: 34px;
-    box-shadow: 0 8px 25px #00000008;
+    gap: 45px;
+    margin: 55px 0;
 }
 
-.feature h2 {
-    text-align: left;
-    font-size: 34px;
+.feature-copy {
+    padding: 15px 10px;
+}
+
+.feature-copy h2 {
+    font-size: 38px;
     margin-bottom: 15px;
 }
 
-.feature p {
+.feature-copy p {
     color: var(--muted);
     font-size: 15px;
-    margin-bottom: 0;
 }
 
-.feature video,
-.feature img {
-    width: 100%;
-    border-radius: 13px;
-    border: 1px solid #EADDD3;
+.feature-media video {
     display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: 14px;
     background: #EADDD3;
+    box-shadow: 0 12px 30px #00000012;
 }
 
-/* PHONE SCREEN RECORDINGS */
-
-.phone-video-wrap {
+.feature-media.phone {
     display: flex;
     justify-content: center;
 }
 
-.phone-video {
+.feature-media.phone video {
     width: auto;
     max-width: 230px;
     max-height: 460px;
     object-fit: cover;
-    margin: 0 auto;
 }
 
-/* CARDS */
+.feature.reverse .feature-copy {
+    order: 2;
+}
 
-.cards {
+.feature.reverse .feature-media {
+    order: 1;
+}
+
+/* INCLUDED FEATURES */
+
+.included {
+    background: var(--white);
+    padding: 90px 0;
+}
+
+.feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-top: 25px;
+    margin-top: 40px;
 }
 
-.card {
-    background: var(--white);
-    padding: 28px 22px;
-    border-radius: 14px;
+.feature-card {
+    background: var(--cream);
     border: 1px solid #EADDD3;
+    border-radius: 14px;
+    padding: 30px 22px;
     text-align: center;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: .2px;
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.card:hover {
+.feature-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 25px #CD889920;
 }
 
-.card-icon {
+.feature-icon {
     width: 46px;
     height: 46px;
-    margin: 0 auto 14px;
+    margin: 0 auto 15px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -347,23 +425,35 @@ p {
     color: var(--pink);
 }
 
+.feature-card h3 {
+    font-size: 25px;
+    margin: 0;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
 /* FINAL CTA */
 
 .final-cta {
-    text-align: center;
-    margin-top: 100px;
-    padding: 75px 30px;
     background: var(--pink-light);
+    padding: 90px 20px;
+}
+
+.final-cta-inner {
+    max-width: 650px;
+    margin: auto;
 }
 
 .final-cta h2 {
     font-size: clamp(40px, 6vw, 55px);
 }
 
-.final-cta p.tag {
+.final-cta p {
     color: var(--muted);
-    margin: 10px 0 26px;
-    font-size: 16px;
 }
 
 /* FOOTER */
@@ -398,73 +488,101 @@ body.recommendation-mode .recommendation-return {
         padding: 40px 0 65px;
     }
 
-    .hero h1 {
-        font-size: 48px;
+    .hero-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
-    .hero-media {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-top: 32px;
+    .hero-copy {
+        text-align: center;
     }
 
-    .hero-media video {
-        max-height: 380px;
+    .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        max-width: 470px;
+        margin: auto;
+    }
+
+    .hero-image img {
+        height: 390px;
+    }
+
+    .hero-image::after {
+        left: 5px;
+        bottom: 15px;
+        font-size: 16px;
+    }
+
+    .transform-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transform-card:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+
+    .product-copy {
+        text-align: center;
     }
 
     .feature {
         grid-template-columns: 1fr;
-        padding: 25px;
-        gap: 24px;
-        margin: 28px 0;
+        gap: 22px;
+        margin: 55px 0;
     }
 
-    .feature h2 {
+    .feature-copy {
         text-align: center;
-        font-size: 32px;
+        padding: 0;
     }
 
-    .feature p {
-        text-align: center;
+    .feature-copy h2 {
+        font-size: 34px;
     }
 
-    .phone-video {
-        max-height: 420px;
+    .feature.reverse .feature-copy {
+        order: 1;
     }
 
-    .cards {
+    .feature.reverse .feature-media {
+        order: 2;
+    }
+
+    .feature-grid {
         grid-template-columns: 1fr;
         gap: 14px;
     }
 
-    .divider {
-        margin: 60px auto 40px;
+    .included {
+        padding: 70px 0;
     }
 
     .final-cta {
-        margin-top: 70px;
-        padding: 55px 22px;
+        padding: 65px 20px;
     }
 }
 
 @media (min-width: 701px) and (max-width: 900px) {
-    .cards {
+    .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 </style>
-
 </head>
 
 <body>
 
 <div class="container">
 
-    <div class="logo-wrap">
-        <img class="logo"
-        src="https://vowtobloom.github.io/vtb-pages/VTBTransparentLogo.PNG"
-        alt="Vow to Bloom Logo">
-    </div>
+    <img class="logo"
+    src="https://vowtobloom.github.io/vtb-pages/VTBTransparentLogo.PNG"
+    alt="Vow to Bloom">
 
     <div class="recommendation-return">
         <a id="recommendationBackLink" href="#">
@@ -472,263 +590,472 @@ body.recommendation-mode .recommendation-return {
         </a>
     </div>
 
-    <!-- HERO -->
+</div>
 
-    <section class="hero">
+<!-- HERO -->
 
-        <h1>Wellness Hub OS</h1>
+<section class="hero">
+<div class="container hero-grid">
 
-        <div class="divider" style="margin:20px auto 25px;">
-            <span class="line"></span>
-            <span class="diamond"></span>
-            <span class="line"></span>
-        </div>
+    <div class="hero-copy">
 
-        <p class="subtitle">
-            Your complete wellness operating system for fitness, beauty, routines, medications and appointments.
-        </p>
+        <div class="eyebrow">Your wellness era begins here ✧</div>
+
+        <h1>
+            Become the girl who
+            <em>shows up for herself.</em>
+        </h1>
 
         <p>
-            <a class="btn purchase-cta"
-            href="https://buy.stripe.com/6oUcMXdxx4RJaUW5mL6c005">
-                Get Instant Access
-            </a>
+            Your fitness plans, beauty routines, medications,
+            appointments, and daily habits.
+            One beautiful system designed to make taking
+            care of yourself feel simpler.
         </p>
 
-        <div class="hero-media">
+        <a class="btn purchase-cta"
+        href="https://buy.stripe.com/6oUcMXdxx4RJaUW5mL6c005">
+            Discover Wellness Hub
+        </a>
 
-            <div class="media-box">
-                <img
-                src="https://vowtobloom.github.io/vtb-pages/Wellness%20Hero%20Photo.png"
-                alt="Wellness Hub OS">
-            </div>
+        <p style="font-size:12px; margin-top:20px;">
+            A more intentional way to care for yourself.
+        </p>
 
-            <div class="media-box">
-                <video autoplay muted loop playsinline controls
-                src="https://vowtobloom.github.io/vtb-pages/Wellness%20Hero%20Video.mov"></video>
-            </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+        src="https://vowtobloom.github.io/vtb-pages/Wellness%20Hero%20Photo.png"
+        alt="Wellness Hub OS">
+    </div>
+
+</div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro center">
+<div class="intro-inner">
+
+    <div class="eyebrow">A little change in routine</div>
+
+    <h2>
+        You don't need another routine.
+        <span class="accent">You need a system.</span>
+    </h2>
+
+    <p>
+        Between workouts, skincare, appointments,
+        supplements, and everyday responsibilities,
+        taking care of yourself can start to feel like
+        a lot to keep track of.
+    </p>
+
+    <p>
+        Wellness Hub brings your wellness routines
+        together in one organized space.
+    </p>
+
+    <p>
+        Plan your workouts, follow your routines,
+        track your progress, and make time for the
+        things that help you feel your best.
+    </p>
+
+</div>
+</section>
+
+<!-- TRANSFORMATION -->
+
+<section class="transformation">
+<div class="container">
+
+    <div class="section-heading center">
+
+        <div class="eyebrow">More than a wellness tracker</div>
+
+        <h2>Your new wellness routine.</h2>
+
+        <p>
+            Everything you need to make caring for yourself
+            feel less complicated and more consistent.
+        </p>
+
+    </div>
+
+    <div class="transform-grid">
+
+        <div class="transform-card">
+
+            <div class="transform-number">01</div>
+
+            <h3>Fitness with a plan.</h3>
+
+            <p>
+                Organize your workouts, follow structured
+                exercises, and keep track of your progress
+                as you build consistency.
+            </p>
 
         </div>
 
-    </section>
+        <div class="transform-card">
 
-    <div class="divider">
-        <span class="line"></span>
-        <span class="diamond"></span>
-        <span class="line"></span>
+            <div class="transform-number">02</div>
+
+            <h3>Beauty routines that stick.</h3>
+
+            <p>
+                Keep your skincare, haircare, and
+                maintenance routines organized so
+                you always know what comes next.
+            </p>
+
+        </div>
+
+        <div class="transform-card">
+
+            <div class="transform-number">03</div>
+
+            <h3>Your wellness, organized.</h3>
+
+            <p>
+                Keep medications, supplements, appointments,
+                and daily routines together in one place
+                instead of juggling multiple lists.
+            </p>
+
+        </div>
+
     </div>
 
-    <!-- PRODUCT OVERVIEW -->
+</div>
+</section>
 
-    <section class="center">
+<!-- PRODUCT SHOWCASE -->
+
+<section class="product">
+<div class="container product-grid">
+
+    <div class="product-copy">
 
         <div class="eyebrow">A closer look</div>
 
-        <h2>See Wellness Hub OS in Action</h2>
+        <h2>
+            One space for
+            <span class="accent">all of it.</span>
+        </h2>
 
-        <video class="overview-video" controls
+        <p>
+            Wellness Hub OS brings the different parts
+            of your self-care routine together in one
+            organized dashboard.
+        </p>
+
+        <p>
+            From planning workouts to keeping up with
+            your daily routines, everything has a place.
+        </p>
+
+    </div>
+
+    <div class="product-video">
+
+        <video controls
         src="https://vowtobloom.github.io/vtb-pages/Wellness%20Product%20Overview.mov"></video>
 
-    </section>
-
-    <div class="divider">
-        <span class="line"></span>
-        <span class="diamond"></span>
-        <span class="line"></span>
     </div>
 
-    <!-- FEATURES -->
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+<div class="container">
+
+    <div class="section-heading center">
+
+        <div class="eyebrow">Designed for everyday life</div>
+
+        <h2>Everything has its place.</h2>
+
+        <p>
+            Explore the tools that make up your
+            personal wellness system.
+        </p>
+
+    </div>
+
+    <!-- FITNESS PLANNER -->
 
     <div class="feature">
 
-        <div>
+        <div class="feature-copy">
+
             <div class="eyebrow">Plan with intention</div>
+
             <h2>Plan Smarter Workouts</h2>
+
             <p>
-                Create structured workouts with warm-ups, exercises, cooldowns and exercise demos.
+                Create structured workouts with warm-ups,
+                exercises, cooldowns and exercise demos.
             </p>
+
         </div>
 
-        <div>
+        <div class="feature-media">
+
             <video controls
             src="https://vowtobloom.github.io/vtb-pages/Fitness%20Planner%20Demo.mov"></video>
+
         </div>
 
     </div>
 
-    <div class="feature">
+    <!-- FITNESS MODE -->
 
-        <div class="phone-video-wrap">
-            <video class="phone-video" controls
-            src="https://vowtobloom.github.io/vtb-pages/Fitness%20Mode%20Demo.mov"></video>
-        </div>
+    <div class="feature reverse">
 
-        <div>
+        <div class="feature-copy">
+
             <div class="eyebrow">Stay consistent</div>
+
             <h2>Fitness Mode</h2>
+
             <p>
-                Follow a guided workout with timers, set checklists, demos and automatic logging.
+                Follow a guided workout with timers,
+                set checklists, demos and automatic logging.
             </p>
+
+        </div>
+
+        <div class="feature-media phone">
+
+            <video controls
+            src="https://vowtobloom.github.io/vtb-pages/Fitness%20Mode%20Demo.mov"></video>
+
         </div>
 
     </div>
 
+    <!-- BEAUTY ROUTINES -->
+
     <div class="feature">
 
-        <div>
+        <div class="feature-copy">
+
             <div class="eyebrow">Your daily rituals</div>
+
             <h2>Beauty Routines</h2>
+
             <p>
-                Your personalized morning and night skincare, haircare and maintenance routines.
+                Your personalized morning and night
+                skincare, haircare and maintenance routines.
             </p>
+
         </div>
 
-        <div>
+        <div class="feature-media">
+
             <video controls
             src="https://vowtobloom.github.io/vtb-pages/Beauty%20Routine%20Demo.mov"></video>
+
         </div>
 
     </div>
 
-    <div class="feature">
+    <!-- SUPPLEMENTS -->
 
-        <div>
+    <div class="feature reverse">
+
+        <div class="feature-copy">
+
+            <div class="eyebrow">Care made simple</div>
+
+            <h2>Supplements</h2>
+
+            <p>
+                Track your medications and supplements
+                throughout the day with simple
+                guided checklists.
+            </p>
+
+        </div>
+
+        <div class="feature-media">
+
             <video controls
             src="https://vowtobloom.github.io/vtb-pages/Supplements%20Demo.mov"></video>
-        </div>
 
-        <div>
-            <div class="eyebrow">Care made simple</div>
-            <h2>Supplements</h2>
-            <p>
-                Track your medications and supplements throughout the day with simple guided checklists.
-            </p>
         </div>
 
     </div>
 
+    <!-- APPOINTMENTS -->
+
     <div class="feature">
 
-        <div>
+        <div class="feature-copy">
+
             <div class="eyebrow">Stay prepared</div>
+
             <h2>Appointments</h2>
+
             <p>
-                Automatically calculate expected appointments and generate the next visit after each appointment.
+                Automatically calculate expected
+                appointments and generate the next
+                visit after each appointment.
             </p>
+
         </div>
 
-        <div>
+        <div class="feature-media">
+
             <video controls
             src="https://vowtobloom.github.io/vtb-pages/Appointment%20Tracker%20Demo.mov"></video>
+
         </div>
 
     </div>
 
-    <div class="feature">
+    <!-- ROUTINE AUTOMATION -->
 
-        <div class="phone-video-wrap">
-            <video class="phone-video" controls
-            src="https://vowtobloom.github.io/vtb-pages/Routines%20Demo.mov"></video>
-        </div>
+    <div class="feature reverse">
 
-        <div>
+        <div class="feature-copy">
+
             <div class="eyebrow">Make it automatic</div>
+
             <h2>Routine Automation</h2>
+
             <p>
-                Use Apple Shortcuts to guide your morning and night routines with minimal effort.
+                Use Apple Shortcuts to guide your
+                morning and night routines with
+                minimal effort.
             </p>
+
+        </div>
+
+        <div class="feature-media phone">
+
+            <video controls
+            src="https://vowtobloom.github.io/vtb-pages/Routines%20Demo.mov"></video>
+
         </div>
 
     </div>
 
-    <div class="divider">
-        <span class="line"></span>
-        <span class="diamond"></span>
-        <span class="line"></span>
-    </div>
+</div>
+</section>
 
-    <!-- WHAT'S INCLUDED -->
+<!-- WHAT'S INCLUDED -->
 
-    <section class="center">
+<section class="included">
+<div class="container">
+
+    <div class="section-heading center">
 
         <div class="eyebrow">Everything in one place</div>
 
         <h2>What's Included</h2>
 
-        <div class="cards">
+        <p>
+            Your complete collection of tools
+            for a more organized wellness routine.
+        </p>
 
-            <div class="card">
-                <div class="card-icon">💪</div>
-                Fitness Planner
-            </div>
+    </div>
 
-            <div class="card">
-                <div class="card-icon">📈</div>
-                Workout Stats
-            </div>
+    <div class="feature-grid">
 
-            <div class="card">
-                <div class="card-icon">📝</div>
-                Exercise Log
-            </div>
-
-            <div class="card">
-                <div class="card-icon">💊</div>
-                Medications & Supplements
-            </div>
-
-            <div class="card">
-                <div class="card-icon">📅</div>
-                Appointment Tracker
-            </div>
-
-            <div class="card">
-                <div class="card-icon">✨</div>
-                Beauty Routines
-            </div>
-
-            <div class="card">
-                <div class="card-icon">⚡</div>
-                Self Care Manager Shortcut
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🌅</div>
-                Routines Shortcut
-            </div>
-
-            <div class="card">
-                <div class="card-icon">📖</div>
-                Detailed Setup Guide
-            </div>
-
+        <div class="feature-card">
+            <div class="feature-icon">💪</div>
+            <h3>Fitness Planner</h3>
         </div>
 
-    </section>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Workout Stats</h3>
+        </div>
 
-    <!-- FINAL CTA -->
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Exercise Log</h3>
+        </div>
 
-    <div class="final-cta">
+        <div class="feature-card">
+            <div class="feature-icon">💊</div>
+            <h3>Medications & Supplements</h3>
+        </div>
 
-        <div class="eyebrow">Your wellness, simplified</div>
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Appointment Tracker</h3>
+        </div>
 
-        <h2>Ready to Build Your Wellness System?</h2>
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Beauty Routines</h3>
+        </div>
 
-        <p class="tag">One-time setup. Daily simplicity.</p>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Self Care Manager Shortcut</h3>
+        </div>
 
-        <a class="btn purchase-cta"
-        href="https://buy.stripe.com/6oUcMXdxx4RJaUW5mL6c005">
-            Get Wellness Hub OS
-        </a>
+        <div class="feature-card">
+            <div class="feature-icon">🌅</div>
+            <h3>Routines Shortcut</h3>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Detailed Setup Guide</h3>
+        </div>
 
     </div>
 
 </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="final-cta center">
+<div class="final-cta-inner">
+
+    <div class="eyebrow">Your wellness, simplified</div>
+
+    <h2>
+        Ready to Build Your
+        <span class="accent">Wellness System?</span>
+    </h2>
+
+    <p>
+        One-time setup. Daily simplicity.
+    </p>
+
+    <a class="btn purchase-cta"
+    href="https://buy.stripe.com/6oUcMXdxx4RJaUW5mL6c005">
+        Get Wellness Hub OS
+    </a>
+
+</div>
+</section>
+
+<footer>
+    <p>© Vow to Bloom. All rights reserved.</p>
+</footer>
 
 <script>
 (function () {
+
     const params = new URLSearchParams(window.location.search);
-    const fromRecommendation = params.get('from') === 'recommendation';
+
+    const fromRecommendation =
+        params.get('from') === 'recommendation';
+
     const returnParam = params.get('return');
 
     if (!fromRecommendation || !returnParam) {
@@ -736,7 +1063,11 @@ body.recommendation-mode .recommendation-return {
     }
 
     try {
-        const returnURL = new URL(returnParam, window.location.href);
+
+        const returnURL = new URL(
+            returnParam,
+            window.location.href
+        );
 
         if (returnURL.origin !== window.location.origin) {
             return;
@@ -744,12 +1075,21 @@ body.recommendation-mode .recommendation-return {
 
         document.body.classList.add('recommendation-mode');
 
-        const backLink = document.getElementById('recommendationBackLink');
+        const backLink = document.getElementById(
+            'recommendationBackLink'
+        );
+
         backLink.href = returnURL.href;
 
     } catch (error) {
-        console.error('Invalid recommendation return URL:', error);
+
+        console.error(
+            'Invalid recommendation return URL:',
+            error
+        );
+
     }
+
 })();
 </script>
 
